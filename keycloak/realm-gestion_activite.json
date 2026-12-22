@@ -1,0 +1,131 @@
+{
+  "realm": "gestion_activite",
+  "displayName": "GTA - Gestion des Temps et Activités",
+  "enabled": true,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["fr"],
+  "defaultLocale": "fr",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMIN",
+        "description": "Administrateur de la plateforme"
+      },
+      {
+        "name": "MANAGER",
+        "description": "Manager : valide les CRA et les congés de son équipe"
+      },
+      {
+        "name": "COLLABORATEUR",
+        "description": "Collaborateur : saisit son CRA et ses congés"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "gestion-activite-front",
+      "name": "Interface React GTA",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5173/*"
+      ],
+      "webOrigins": [
+        "http://localhost:5173"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "gestion-activite-admin",
+      "name": "Compte de service de l'API GTA",
+      "enabled": true,
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "secret": "dev-secret-a-changer",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-gestion-activite-admin",
+      "enabled": true,
+      "serviceAccountClientId": "gestion-activite-admin",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users",
+          "query-users",
+          "view-realm"
+        ]
+      }
+    },
+    {
+      "id": "a1111111-0000-4000-8000-000000000001",
+      "username": "admin.demo",
+      "email": "claire.martin@gta.fr",
+      "firstName": "Claire",
+      "lastName": "Martin",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Demo-1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "id": "a1111111-0000-4000-8000-000000000002",
+      "username": "manager.demo",
+      "email": "paul.bernard@gta.fr",
+      "firstName": "Paul",
+      "lastName": "Bernard",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Demo-1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "MANAGER",
+        "COLLABORATEUR"
+      ]
+    },
+    {
+      "id": "a1111111-0000-4000-8000-000000000003",
+      "username": "collab.demo",
+      "email": "jean.dupont@gta.fr",
+      "firstName": "Jean",
+      "lastName": "Dupont",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Demo-1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "COLLABORATEUR"
+      ]
+    }
+  ]
+}
